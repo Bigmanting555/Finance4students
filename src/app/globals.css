@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0a0a0f;
+  --surface: #111117;
+  --surface-2: #18181f;
+  --border: #1e1e2e;
+  --accent-green: #00d4aa;
+  --accent-red: #ef4444;
+  --accent-blue: #3b82f6;
+  --text-primary: #e2e8f0;
+  --text-muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ticker animation */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 60s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-2) 50%, var(--surface) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* Recharts tooltip */
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* Learn content styling */
+.lesson-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 1.5rem 0 0.75rem;
+}
+.lesson-content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin: 1.25rem 0 0.5rem;
+}
+.lesson-content p {
+  color: #94a3b8;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+.lesson-content ul, .lesson-content ol {
+  color: #94a3b8;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.lesson-content li {
+  margin-bottom: 0.4rem;
+  line-height: 1.7;
+}
+.lesson-content strong {
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.lesson-content em {
+  color: #00d4aa;
+  font-style: italic;
+}
+.lesson-content pre {
+  background: #18181f;
+  border: 1px solid #1e1e2e;
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.lesson-content code {
+  font-family: ui-monospace, monospace;
+  color: #00d4aa;
+  font-size: 0.9rem;
+}
+.lesson-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.lesson-content th, .lesson-content td {
+  border: 1px solid #1e1e2e;
+  padding: 0.6rem 1rem;
+  text-align: left;
+  color: #94a3b8;
+}
+.lesson-content th {
+  background: #18181f;
+  color: #e2e8f0;
+  font-weight: 600;
+}
